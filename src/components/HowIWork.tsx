@@ -26,28 +26,23 @@ const ITEMS: Item[] = [
 
 export function HowIWork() {
   return (
-    <section id="how" className="border-t border-line">
-      <div className="mx-auto max-w-5xl px-5 py-24 sm:px-6">
-        <p className="label mb-3">02 — How I work</p>
-        <h2 className="max-w-2xl font-display text-3xl font-bold text-ink sm:text-4xl">
-          A few things that are true of every build.
-        </h2>
-
-        <div className="mt-12 grid gap-8 sm:grid-cols-3">
+    <section id="how" className="scroll-mt-14 px-5 py-24 sm:px-6 sm:py-28">
+      <div className="mx-auto max-w-[1120px]">
+        <h2 className="mb-14 text-5xl font-bold text-ink sm:text-[3.5rem]">How I work.</h2>
+        <div className="grid gap-12 md:grid-cols-3">
           {ITEMS.map((item, i) => (
             <div key={item.title}>
-              <span className="label">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-3 font-display text-lg font-semibold text-ink">{item.title}</h3>
-              <p className="mt-2 leading-relaxed text-graphite">{item.body}</p>
+              <p className="mb-3 text-sm font-semibold text-blueprint-ink">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="text-2xl font-semibold tracking-[-0.02em] text-ink">{item.title}.</h3>
+              <p className="mt-3 text-[1.0625rem] leading-relaxed text-body">{item.body}</p>
               {item.evidence && (
                 <a
                   href={item.evidence.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1 font-mono text-xs text-graphite transition-colors hover:text-blueprint"
-                  style={{ color: "var(--color-blueprint-ink)" }}
+                  className="mt-3 inline-flex items-center gap-1 text-[0.9375rem] text-blueprint-ink hover:underline"
                 >
-                  {item.evidence.label} <ArrowUpRight size={13} />
+                  {item.evidence.label} <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               )}
             </div>

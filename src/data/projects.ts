@@ -53,12 +53,24 @@ export interface Project {
   livePending?: boolean;
   /** Whole card's copy still needs owner confirmation. */
   flagged?: boolean;
+  /** Short category line shown above the name, e.g. "AI · Education". */
+  kicker: string;
+  /** One short line for the tile. */
+  oneLiner: string;
+  /** Soft background colour for the tile art and overlay header. */
+  tint: string;
+  /** Darker colour of the same hue for the drawing and small labels (≥4.5:1 on tint). */
+  accent: string;
   caseStudy?: CaseStudy;
 }
 
 export const PROJECTS: Project[] = [
   {
     slug: "ai-lms",
+    kicker: "AI · Education",
+    oneLiner: "Courses that adapt to where a learner actually is.",
+    tint: "#e8f0fe",
+    accent: "#0b57d0",
     name: "AI LMS",
     tier: 1,
     problem: "Generic online courses don't adapt to where a learner actually is.",
@@ -108,6 +120,10 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "visatrack",
+    kicker: "Utility · Immigration",
+    oneLiner: "Your UK visa status and the documents behind it, in one place.",
+    tint: "#e6f4ea",
+    accent: "#18723a",
     name: "VisaTrack",
     tier: 1,
     problem:
@@ -149,6 +165,10 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "ai-influencer-generator",
+    kicker: "AI · Generative images",
+    oneLiner: "One AI persona, kept visually consistent across every image.",
+    tint: "#fce8f0",
+    accent: "#a8285f",
     name: "AI Influencer Generator",
     tier: 2,
     problem: "Keeping an AI persona visually consistent across many generated images is hard.",
@@ -162,6 +182,10 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "citesnap",
+    kicker: "Tool · Academic",
+    oneLiner: "APA, MLA and Harvard citations in seconds. No sign-up.",
+    tint: "#fef0dc",
+    accent: "#965000",
     name: "CiteSnap",
     tier: 2,
     problem: "Formatting academic references by hand is slow and error-prone.",

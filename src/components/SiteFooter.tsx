@@ -1,29 +1,11 @@
-import { Github, Mail } from "lucide-react";
-
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-5 py-10 sm:flex-row sm:items-center sm:px-6">
-        <p className="font-display text-sm font-semibold text-ink">
-          Utsab Adhikari
-          <span className="label ml-2 font-normal">London, UK</span>
-        </p>
-        <div className="flex items-center gap-5">
-          <a
-            href="https://github.com/autsav"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-graphite transition-colors hover:text-ink"
-          >
-            <Github size={14} /> github.com/autsav
-          </a>
-          <a
-            href="mailto:autsav73@gmail.com"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-graphite transition-colors hover:text-ink"
-          >
-            <Mail size={14} /> Email
-          </a>
-        </div>
+    <footer className="bg-ink px-5 pb-10 sm:px-6">
+      <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#a1a1a6]">
+        <p>© {new Date().getFullYear()} Utsab Adhikari · London, UK</p>
+        <a href="https://github.com/autsav" target="_blank" rel="noopener noreferrer" className="hover:text-[#f5f5f7] hover:underline">
+          github.com/autsav
+        </a>
       </div>
     </footer>
   );

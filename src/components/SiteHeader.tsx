@@ -1,39 +1,35 @@
 import Link from "next/link";
 
 const NAV = [
-  { href: "#work", label: "Work" },
-  { href: "#how", label: "How I work" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#work", label: "Work" },
+  { href: "/#how", label: "How I work" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5 sm:px-6">
-        <Link href="#top" className="flex items-baseline gap-2" aria-label="Utsab Adhikari, home">
-          <span className="font-display text-[15px] font-semibold tracking-tight text-ink">
-            Utsab Adhikari
-          </span>
-          <span className="label hidden sm:inline">/ engineer</span>
+    <header className="sticky top-0 z-40 border-b border-line-soft bg-white/80 backdrop-blur-xl backdrop-saturate-150">
+      <div className="mx-auto flex h-13 max-w-[1120px] items-center justify-between gap-4 px-5 sm:px-6">
+        <Link href="/#top" className="text-[1.0625rem] font-semibold tracking-tight text-ink">
+          Utsab Adhikari
         </Link>
-
-        <nav className="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="Main" className="flex items-center gap-1 sm:gap-5">
           {NAV.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
-              className="hidden rounded px-3 py-2 text-sm text-graphite transition-colors hover:text-ink sm:inline-block"
+              className="hidden px-1 py-2 text-[0.8125rem] text-body transition-colors hover:text-ink sm:inline-block"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#contact"
-            className="ml-1 rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-blueprint"
+          <Link
+            href="/#contact"
+            className="rounded-full bg-blueprint px-4 py-1.5 text-[0.8125rem] font-medium text-white transition-colors hover:bg-blueprint-ink sm:hidden"
           >
-            Get in touch
-          </a>
+            Contact
+          </Link>
         </nav>
       </div>
     </header>

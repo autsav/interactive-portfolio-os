@@ -1,24 +1,26 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────
-   Direction A — "Blueprint"
-   Light, structural, engineering-drawing aesthetic.
-   One committed theme (no toggle), executed precisely.
+   Clean, project-first look: white and light-grey sections,
+   one blue accent, tight bold headlines, lots of space.
+   Token names are kept from the previous theme so every page
+   (including the case studies) picks up the new look.
    ───────────────────────────────────────────────────────── */
 @theme {
-  --color-paper: #eceff3; /* page background (cool, not cream) */
-  --color-surface: #f6f8fa; /* cards / raised panels */
-  --color-ink: #0f1419; /* primary text */
-  --color-graphite: #59636e; /* secondary text / labels */
-  --color-blueprint: #1d4ed8; /* primary accent */
-  --color-blueprint-ink: #163ca6; /* accent text on light */
-  --color-teal: #0e7c86; /* rare secondary accent */
-  --color-line: #cbd3dd; /* structural hairlines / grid */
-  --color-line-soft: #dbe1e8;
+  --color-paper: #ffffff; /* page background */
+  --color-surface: #f5f5f7; /* grey sections, chips, panels */
+  --color-ink: #1d1d1f; /* primary text */
+  --color-graphite: #6e6e73; /* secondary text (4.6:1 on white) */
+  --color-body: #424245; /* body copy */
+  --color-blueprint: #0071e3; /* primary accent (buttons) */
+  --color-blueprint-ink: #0066cc; /* accent text / links */
+  --color-teal: #18723a; /* "live" dot */
+  --color-line: #d2d2d7; /* hairlines */
+  --color-line-soft: #e8e8ed;
 
-  --font-display: var(--ff-display), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--ff-sans), "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--ff-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: var(--ff-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--ff-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 @layer base {
@@ -41,15 +43,18 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    line-height: 1.6;
+    line-height: 1.5;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     line-height: 1.05;
   }
 
@@ -57,11 +62,10 @@
     background: color-mix(in srgb, var(--color-blueprint) 22%, transparent);
   }
 
-  /* Visible keyboard focus everywhere. */
   :focus-visible {
     outline: 2px solid var(--color-blueprint);
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
   a {
@@ -71,38 +75,35 @@
 }
 
 @layer utilities {
-  /* Mono technical label, e.g. "01 — Projects" */
+  /* Small uppercase section label */
   .label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--color-graphite);
   }
 
-  /* Blueprint grid — used sparingly (hero only). */
-  .grid-blueprint {
-    background-image:
-      linear-gradient(var(--color-line-soft) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-line-soft) 1px, transparent 1px);
-    background-size: 32px 32px;
-    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 75%);
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 75%);
+  /* One load reveal — base state fully visible; only animates when motion is welcome. */
+  .reveal {
+    opacity: 1;
   }
-
-  /* One orchestrated load reveal — progressive enhancement.
-     Base state is fully visible; the fade only applies when motion is welcome. */
-  .reveal { opacity: 1; }
-  .reveal-1 { animation-delay: 0.05s; }
-  .reveal-2 { animation-delay: 0.15s; }
-  .reveal-3 { animation-delay: 0.25s; }
-  .reveal-4 { animation-delay: 0.35s; }
+  .reveal-1 {
+    animation-delay: 0.05s;
+  }
+  .reveal-2 {
+    animation-delay: 0.15s;
+  }
+  .reveal-3 {
+    animation-delay: 0.25s;
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     .reveal {
       opacity: 0;
-      transform: translateY(12px);
-      animation: reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      transform: translateY(16px);
+      animation: reveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     }
   }
 
@@ -112,4 +113,69 @@
       transform: translateY(0);
     }
   }
+}
+
+/* ── Project overlay (native <dialog>) ─────────────────── */
+.project-sheet {
+  padding: 0;
+  border: 0;
+  margin: auto;
+  width: min(980px, calc(100% - 32px));
+  max-height: calc(100dvh - 48px);
+  border-radius: 28px;
+  background: #ffffff;
+  color: var(--color-ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.project-sheet::backdrop {
+  background: rgba(29, 29, 31, 0.4);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+@media (max-width: 640px) {
+  .project-sheet {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 24px);
+    margin: auto 0 0;
+    border-radius: 28px 28px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-sheet[open] {
+    animation: sheet-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .project-sheet[open]::backdrop {
+    animation: backdrop-fade 0.3s ease-out;
+  }
+}
+
+@keyframes sheet-rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes backdrop-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Stop the page behind the overlay from scrolling. */
+html:has(.project-sheet[open]) {
+  overflow: hidden;
 }

@@ -25,15 +25,15 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#ECEFF3",
+          background: "#FFFFFF",
           padding: "72px 80px",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", letterSpacing: 4, fontSize: 22, color: "#1D4ED8" }}>CASE STUDY</div>
+        <div style={{ display: "flex", letterSpacing: 4, fontSize: 22, color: "#0066CC" }}>CASE STUDY</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 76, fontWeight: 700, color: "#0F1419", letterSpacing: -2 }}>{name}</div>
-          <div style={{ display: "flex", fontSize: 30, color: "#59636E", marginTop: 20, maxWidth: 960, lineHeight: 1.3 }}>
+          <div style={{ fontSize: 76, fontWeight: 700, color: "#1D1D1F", letterSpacing: -2 }}>{name}</div>
+          <div style={{ display: "flex", fontSize: 30, color: "#6E6E73", marginTop: 20, maxWidth: 960, lineHeight: 1.3 }}>
             {problem}
           </div>
         </div>
@@ -44,7 +44,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
               style={{
                 display: "flex",
                 fontSize: 20,
-                color: "#59636E",
+                color: "#6E6E73",
                 border: "1px solid #CBD3DD",
                 borderRadius: 6,
                 padding: "6px 14px",
