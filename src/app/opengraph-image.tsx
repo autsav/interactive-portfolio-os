@@ -14,25 +14,25 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#FFFFFF",
+          background: "#0A0A0C",
           padding: "72px 80px",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", letterSpacing: 4, fontSize: 22, color: "#6E6E73" }}>
+        <div style={{ display: "flex", letterSpacing: 4, fontSize: 22, color: "#A1A1A6" }}>
           FULL-STACK ENGINEER — LONDON
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 72, fontWeight: 700, color: "#1D1D1F", lineHeight: 1.05, letterSpacing: -2 }}>
+          <div style={{ fontSize: 72, fontWeight: 700, color: "#F5F5F7", lineHeight: 1.05, letterSpacing: -2 }}>
             I build and ship complete
           </div>
           <div style={{ display: "flex", fontSize: 72, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2 }}>
-            <span style={{ color: "#1D1D1F" }}>products — </span>
-            <span style={{ color: "#0066CC" }}>API to deploy</span>
-            <span style={{ color: "#1D1D1F" }}>, solo.</span>
+            <span style={{ color: "#F5F5F7" }}>products — </span>
+            <span style={{ color: "#4F8CFF" }}>API to deploy</span>
+            <span style={{ color: "#F5F5F7" }}>, solo.</span>
           </div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 24, color: "#6E6E73" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 24, color: "#A1A1A6" }}>
           <div style={{ display: "flex" }}>Utsab Adhikari</div>
           <div style={{ display: "flex", letterSpacing: 2 }}>github.com/autsav</div>
         </div>

@@ -57,9 +57,9 @@ export interface Project {
   kicker: string;
   /** One short line for the tile. */
   oneLiner: string;
-  /** Soft background colour for the tile art and overlay header. */
+  /** Dark tinted background for the tile art and overlay. */
   tint: string;
-  /** Darker colour of the same hue for the drawing and small labels (≥4.5:1 on tint). */
+  /** Bright glow colour for drawings, labels and the 3D scene (≥4.5:1 on tint and on the page). */
   accent: string;
   caseStudy?: CaseStudy;
 }
@@ -69,8 +69,8 @@ export const PROJECTS: Project[] = [
     slug: "ai-lms",
     kicker: "AI · Education",
     oneLiner: "Courses that adapt to where a learner actually is.",
-    tint: "#e8f0fe",
-    accent: "#0b57d0",
+    tint: "#10182b",
+    accent: "#4f8cff",
     name: "AI LMS",
     tier: 1,
     problem: "Generic online courses don't adapt to where a learner actually is.",
@@ -122,8 +122,8 @@ export const PROJECTS: Project[] = [
     slug: "visatrack",
     kicker: "Utility · Immigration",
     oneLiner: "Your UK visa status and the documents behind it, in one place.",
-    tint: "#e6f4ea",
-    accent: "#18723a",
+    tint: "#0f2316",
+    accent: "#34c759",
     name: "VisaTrack",
     tier: 1,
     problem:
@@ -167,8 +167,8 @@ export const PROJECTS: Project[] = [
     slug: "ai-influencer-generator",
     kicker: "AI · Generative images",
     oneLiner: "One AI persona, kept visually consistent across every image.",
-    tint: "#fce8f0",
-    accent: "#a8285f",
+    tint: "#2a0f1b",
+    accent: "#ff4d8d",
     name: "AI Influencer Generator",
     tier: 2,
     problem: "Keeping an AI persona visually consistent across many generated images is hard.",
@@ -184,8 +184,8 @@ export const PROJECTS: Project[] = [
     slug: "citesnap",
     kicker: "Tool · Academic",
     oneLiner: "APA, MLA and Harvard citations in seconds. No sign-up.",
-    tint: "#fef0dc",
-    accent: "#965000",
+    tint: "#2a1a05",
+    accent: "#ff9f0a",
     name: "CiteSnap",
     tier: 2,
     problem: "Formatting academic references by hand is slow and error-prone.",

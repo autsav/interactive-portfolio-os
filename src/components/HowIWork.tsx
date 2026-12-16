@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/Motion";
 
 interface Item {
   title: string;
@@ -28,12 +29,14 @@ export function HowIWork() {
   return (
     <section id="how" className="scroll-mt-14 px-5 py-24 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-[1120px]">
-        <h2 className="mb-14 text-5xl font-bold text-ink sm:text-[3.5rem]">How I work.</h2>
+        <h2 className="mb-16 font-display text-[clamp(3.5rem,8vw,6.5rem)] font-bold leading-[0.9] tracking-[-0.05em] text-ink">
+          How I <span className="outline-text">work.</span>
+        </h2>
         <div className="grid gap-12 md:grid-cols-3">
           {ITEMS.map((item, i) => (
-            <div key={item.title}>
-              <p className="mb-3 text-sm font-semibold text-blueprint-ink">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="text-2xl font-semibold tracking-[-0.02em] text-ink">{item.title}.</h3>
+            <Reveal key={item.title} delay={i * 0.12}>
+              <p className="mb-4 font-display text-6xl font-bold tracking-[-0.04em] text-raised [-webkit-text-stroke:1px_var(--color-line)]">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">{item.title}.</h3>
               <p className="mt-3 text-[1.0625rem] leading-relaxed text-body">{item.body}</p>
               {item.evidence && (
                 <a
@@ -45,7 +48,7 @@ export function HowIWork() {
                   {item.evidence.label} <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               )}
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
